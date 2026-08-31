@@ -1,3 +1,5 @@
+alert(`Seja Bem vindo! Um Novo Portfolio está em Desenvolvimento.`);
+
 const links = document.querySelectorAll(".link");
 
 links.forEach((link) => {
@@ -49,7 +51,7 @@ const slides = document.querySelectorAll(".slider img");
 const navLinks = document.querySelectorAll(".slider-nav a");
 
 // Detecta se é um dispositivo com toque
-const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
 // Função para detectar o slide visível
 const activateNav = () => {
@@ -61,8 +63,11 @@ const activateNav = () => {
     const slideStart = Math.round(sliderWidth * index);
     const slideEnd = Math.round(slideStart + sliderWidth);
 
-    if ((scrollPosition >= slideStart && scrollPosition < slideEnd) || (index === slides.length - 1 && scrollPosition >= maxScroll)) {
-      navLinks.forEach(link => link.classList.remove("active"));
+    if (
+      (scrollPosition >= slideStart && scrollPosition < slideEnd) ||
+      (index === slides.length - 1 && scrollPosition >= maxScroll)
+    ) {
+      navLinks.forEach((link) => link.classList.remove("active"));
       navLinks[index].classList.add("active");
     }
   });
@@ -132,6 +137,3 @@ if (isTouchDevice) {
     slider.scrollLeft = scrollLeft - walk;
   });
 }
-
-
-
