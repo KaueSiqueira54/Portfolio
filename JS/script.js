@@ -1,49 +1,13 @@
-// Novo portfolio
-
 const URL_NOVO_PORTFOLIO = "https://kauesiqueira.com/"; // confira se é o link do portfólio atual
 
-function mostrarAvisoNovoPortfolio() {
-  // Mostra o aviso apenas uma vez por sessão
-  if (sessionStorage.getItem("avisoNovoPortfolio")) return;
-
-  const overlay = document.createElement("div");
-  overlay.className = "aviso-overlay";
-  overlay.innerHTML = `
-    <div class="aviso-modal" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo">
-      <h2 id="aviso-titulo">Seja bem-vindo!</h2>
-      <p>Meu novo portfólio já está no ar. Quer conhecer?</p>
-      <div class="aviso-botoes">
-        <button class="aviso-btn aviso-btn-primario" id="aviso-ir">Ir para o novo portfólio</button>
-        <button class="aviso-btn aviso-btn-secundario" id="aviso-ficar">Continuar aqui</button>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(overlay);
-
-  const fechar = () => {
-    sessionStorage.setItem("avisoNovoPortfolio", "visto");
-    overlay.remove();
-  };
-
-  document.getElementById("aviso-ir").addEventListener("click", () => {
-    window.location.href = URL_NOVO_PORTFOLIO;
-  });
-  document.getElementById("aviso-ficar").addEventListener("click", fechar);
-
-  // Fecha com a tecla Esc
-  document.addEventListener("keydown", function esc(e) {
-    if (e.key === "Escape") {
-      fechar();
-      document.removeEventListener("keydown", esc);
-    }
-  });
-
-  document.getElementById("aviso-ir").focus();
+if (
+  confirm(
+    "Seja bem-vindo! Meu novo portfólio já está no ar. Deseja visitá-lo agora?",
+  )
+) {
+  window.location.href = URL_NOVO_PORTFOLIO;
 }
 
-mostrarAvisoNovoPortfolio();
-
-//
 const links = document.querySelectorAll(".link");
 
 links.forEach((link) => {
