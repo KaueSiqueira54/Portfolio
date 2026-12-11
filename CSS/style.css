@@ -1139,3 +1139,101 @@ span {
     margin: 0 auto;
   }
 }
+
+/* Novo portfolio */
+
+/* Aviso: novo portfólio */
+
+.aviso-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 2rem;
+}
+
+.aviso-modal {
+  background: var(--second-bg-color);
+  color: var(--text-color);
+  border: 3px solid var(--main-color);
+  border-radius: 4rem;
+  box-shadow: 0 0 25px var(--main-color);
+  padding: 4rem 3.5rem;
+  max-width: 48rem;
+  width: 100%;
+  text-align: center;
+}
+
+.aviso-modal h2 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 25px var(--main-color);
+}
+
+.aviso-modal p {
+  font-size: 1.8rem;
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.aviso-botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.aviso-btn {
+  padding: 1.2rem 2.8rem;
+  border-radius: 4rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1rem;
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+}
+
+/* Botão principal: igual ao .btn do portfólio */
+.aviso-btn-primario {
+  background: var(--main-color);
+  color: black;
+  border: 2px solid transparent;
+}
+
+.aviso-btn-primario:hover,
+.aviso-btn-primario:focus-visible {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px var(--main-color);
+}
+
+/* Botão secundário: contorno, como o segundo botão do .btn-group */
+.aviso-btn-secundario {
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 2px solid var(--main-color);
+}
+
+.aviso-btn-secundario:hover,
+.aviso-btn-secundario:focus-visible {
+  background: var(--main-color);
+  color: black;
+  box-shadow: 0 0 25px var(--main-color);
+}
+
+@media (max-width: 500px) {
+  .aviso-modal {
+    padding: 3rem 2rem;
+    border-radius: 3rem;
+  }
+
+  .aviso-modal h2 {
+    font-size: 2.6rem;
+  }
+}
